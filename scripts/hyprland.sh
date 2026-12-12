@@ -7,9 +7,10 @@ function tile_check() {
   if [[ "${PARAMS[2]}" == "$2" ]]; then
     if (( $(hyprctl clients | rg "class: $2" | wc -l) <= 1 ));
     then
-      hyprctl dispatch settiled class:"^($2)$"
+      # hyprctl dispatch settiled(class:"^($2)$")
+      hyprctl dispatch 'hl.dsp.window.float({action="off",window="class:'$2'"})'
       IFS=' ' read -ra TARGET <<< ${PARAMS[1]}
-      hyprctl dispatch movetoworkspacesilent ${TARGET[0]},class:"^($2)$"
+      # hyprctl dispatch movetoworkspacesilent(${TARGET[0]},class:"^($2)$")
     fi
   fi
 }
